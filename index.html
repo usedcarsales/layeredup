@@ -1,496 +1,130 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Layered Up — 3D Printed Products & Maker Deals</title>
-    <meta name="description" content="Original 3D printed products, maker deals, and print timelapses. Shop on TikTok, YouTube, Etsy, Amazon & more.">
-    <link rel="icon" href="icon.png" type="image/png">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #fff; min-height: 100vh; }
-
-        .hero {
-            text-align: center;
-            padding: 80px 20px 60px;
-            background: linear-gradient(135deg, #111 0%, #1a1a2e 50%, #16213e 100%);
-        }
-        .hero h1 { font-size: 3.5em; margin-bottom: 10px; letter-spacing: 2px; }
-        .hero h1 span { color: #00E5FF; }
-        .hero .tagline { font-size: 1.3em; color: #aaa; margin-bottom: 40px; }
-
-        /* Platform badges — now clickable links */
-        .platforms {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 50px;
-        }
-        .platform-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 25px;
-            padding: 8px 20px;
-            font-size: 0.95em;
-            color: #ccc;
-            text-decoration: none;
-            transition: background 0.2s, border-color 0.2s, transform 0.2s;
-            cursor: pointer;
-        }
-        .platform-badge:hover {
-            background: rgba(0, 229, 255, 0.12);
-            border-color: #00E5FF;
-            color: #fff;
-            transform: translateY(-2px);
-        }
-        .platform-badge.coming-soon {
-            opacity: 0.5;
-            cursor: default;
-            position: relative;
-        }
-        .platform-badge.coming-soon:hover {
-            background: rgba(255,255,255,0.08);
-            border-color: rgba(255,255,255,0.15);
-            color: #ccc;
-            transform: none;
-        }
-        .platform-badge.coming-soon::after {
-            content: "Coming Soon";
-            position: absolute;
-            bottom: -22px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 0.7em;
-            color: #666;
-            white-space: nowrap;
-        }
-
-        .section { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
-        .section h2 { font-size: 2em; margin-bottom: 30px; text-align: center; }
-        .section h2 span { color: #00E5FF; }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-        .feature {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 16px;
-            padding: 30px;
-            text-align: center;
-        }
-        .feature .icon { font-size: 2.5em; margin-bottom: 15px; }
-        .feature h3 { font-size: 1.2em; margin-bottom: 10px; color: #00E5FF; }
-        .feature p { color: #999; line-height: 1.6; }
-
-        .how-it-works {
-            background: rgba(0, 229, 255, 0.03);
-            border-top: 1px solid rgba(0, 229, 255, 0.1);
-            border-bottom: 1px solid rgba(0, 229, 255, 0.1);
-        }
-        .steps {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 40px;
-        }
-        .step {
-            background: rgba(255,255,255,0.05);
-            border-radius: 12px;
-            padding: 25px;
-            text-align: center;
-            width: 180px;
-        }
-        .step .num {
-            display: inline-block;
-            width: 40px; height: 40px; line-height: 40px;
-            background: #00E5FF;
-            color: #000;
-            border-radius: 50%;
-            font-weight: bold;
-            margin-bottom: 12px;
-        }
-        .step p { color: #ccc; font-size: 0.95em; }
-        .arrow { color: #00E5FF; font-size: 2em; align-self: center; padding-top: 20px; }
-
-        /* Shop section */
-        .shop-channels {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-            margin-top: 40px;
-        }
-        .shop-card {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 14px;
-            padding: 20px 24px;
-            text-decoration: none;
-            color: #fff;
-            transition: background 0.2s, border-color 0.2s, transform 0.2s;
-        }
-        .shop-card:hover {
-            background: rgba(0, 229, 255, 0.08);
-            border-color: #00E5FF;
-            transform: translateY(-2px);
-        }
-        .shop-card.disabled {
-            opacity: 0.45;
-            cursor: default;
-        }
-        .shop-card.disabled:hover {
-            background: rgba(255,255,255,0.05);
-            border-color: rgba(255,255,255,0.1);
-            transform: none;
-        }
-        .shop-card .shop-icon { font-size: 2em; flex-shrink: 0; }
-        .shop-card .shop-info h3 { font-size: 1.05em; margin-bottom: 4px; }
-        .shop-card .shop-info p { font-size: 0.85em; color: #999; }
-        .shop-card .shop-info .badge {
-            display: inline-block;
-            font-size: 0.7em;
-            padding: 2px 8px;
-            border-radius: 10px;
-            margin-top: 4px;
-        }
-        .badge-live { background: #1DB954; color: #000; }
-        .badge-soon { background: rgba(255,255,255,0.1); color: #888; }
-
-        .cta {
-            text-align: center;
-            padding: 60px 20px;
-        }
-        .cta-buttons { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
-        .cta-btn {
-            display: inline-block;
-            padding: 14px 32px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 1.1em;
-            font-weight: 600;
-            transition: transform 0.2s, opacity 0.2s;
-        }
-        .cta-btn:hover { transform: scale(1.05); }
-        .cta-primary { background: #00E5FF; color: #000; }
-        .cta-secondary { background: transparent; border: 2px solid #00E5FF; color: #00E5FF; }
-        .cta-amazon { background: #FF9900; color: #000; }
-        .cta-amazon:hover { background: #FFB84D; }
-
-        .footer {
-            text-align: center;
-            padding: 40px 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            color: #666;
-            font-size: 0.9em;
-        }
-        .footer-links { margin: 15px 0; }
-        .footer-links a {
-            color: #00E5FF;
-            text-decoration: none;
-            margin: 0 12px;
-            transition: color 0.2s;
-        }
-        .footer-links a:hover { color: #fff; text-decoration: underline; }
-        .footer-social { margin: 20px 0 10px; }
-        .footer-social a {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            color: #888;
-            text-decoration: none;
-            margin: 0 10px;
-            font-size: 0.95em;
-            transition: color 0.2s;
-        }
-        .footer-social a:hover { color: #00E5FF; }
-
-        .disclosure {
-            max-width: 700px;
-            margin: 20px auto 0;
-            padding: 15px;
-            background: rgba(255,255,255,0.03);
-            border-radius: 8px;
-            font-size: 0.8em;
-            color: #666;
-            text-align: center;
-        }
-
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 2.2em; }
-            .hero .tagline { font-size: 1em; }
-            .arrow { display: none; }
-            .platforms { gap: 10px; }
-            .platform-badge { padding: 6px 14px; font-size: 0.85em; }
-        }
-    </style>
-</head>
-<body>
-    <div class="hero">
-        <h1>🖨️ <span>Layered</span> Up</h1>
-        <p class="tagline">3D Printed Products & Maker Deals — Straight Off the Print Bed</p>
-
-        <div class="platforms">
-            <!-- LIVE links -->
-            <a href="https://t.me/LayeredUp" target="_blank" class="platform-badge">📱 Telegram</a>
-            <a href="https://www.amazon.com/shop/influencer-a09211e7?tag=liferestock-20" target="_blank" class="platform-badge">🛒 Amazon</a>
-
-            <!-- LIVE links -->
-            <a href="https://www.tiktok.com/@layeredupshop" target="_blank" class="platform-badge">🎬 TikTok Shop</a>
-            <span class="platform-badge coming-soon" data-platform="youtube">📺 YouTube</span>
-            <a href="https://www.etsy.com/shop/LayeredUpShop" target="_blank" class="platform-badge">🛍️ Etsy</a>
-            <span class="platform-badge coming-soon" data-platform="pinterest">📌 Pinterest</span>
-        </div>
+---
+layout: default
+title: "Layered Up — Original 3D Printed Desk Accessories"
+description: "Layered Up designs and 3D prints original desk accessories in New Jersey, including sneaker and ankle boot phone stands with built-in pen holders. A DBA of Particulate LLC."
+---
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">Original designs · 3D printed in New Jersey</p>
+      <h1>Desk accessories with <span>personality</span>, printed layer by layer</h1>
+      <p class="lead">Layered Up designs and 3D prints original pieces for desks, vanities and nightstands. Our newest designs are footwear-shaped phone stands that also hold your pens.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#products">See the products</a>
+        <a class="btn btn-secondary" href="https://www.etsy.com/shop/LayeredUpShop" rel="noopener" target="_blank">Visit our Etsy shop</a>
+      </div>
     </div>
-
-    <div class="section">
-        <h2>What We <span>Make</span></h2>
-        <div class="features">
-            <div class="feature">
-                <div class="icon">🖨️</div>
-                <h3>3D Printed Products</h3>
-                <p>Original designs printed in-house. Desk organizers, phone stands, fidget toys, cable management, and more.</p>
-            </div>
-            <div class="feature">
-                <div class="icon">🔥</div>
-                <h3>Daily Deals</h3>
-                <p>Our deal engine scans the market 24/7 for price drops on printing supplies, household essentials, and tools.</p>
-            </div>
-            <div class="feature">
-                <div class="icon">🎥</div>
-                <h3>Print Timelapses</h3>
-                <p>Every product comes with a satisfying timelapse video showing it being built layer by layer.</p>
-            </div>
-        </div>
+    <div class="hero-media">
+      <figure><img src="/assets/img/sneaker-phone-pen.jpg" alt="Render of the sneaker phone stand holding a phone in the toe slot and pens in the ankle opening" width="805" height="1054"></figure>
+      <figure><img src="/assets/img/boot-phone-pen.jpg" alt="Render of the ankle boot phone stand holding a phone against the front of the boot and pens in the shaft" width="1200" height="900"></figure>
     </div>
+  </div>
+</section>
 
-    <div class="how-it-works section">
-        <h2>How It <span>Works</span></h2>
-        <div class="steps">
-            <div class="step">
-                <div class="num">1</div>
-                <p>We design & print original products</p>
-            </div>
-            <div class="arrow">→</div>
-            <div class="step">
-                <div class="num">2</div>
-                <p>AI generates a showcase video automatically</p>
-            </div>
-            <div class="arrow">→</div>
-            <div class="step">
-                <div class="num">3</div>
-                <p>Video posts to TikTok, YouTube & more</p>
-            </div>
-            <div class="arrow">→</div>
-            <div class="step">
-                <div class="num">4</div>
-                <p>You shop directly from the video</p>
-            </div>
+<section class="section" id="products">
+  <h2>Our <span>products</span></h2>
+  <p class="section-intro">Each design starts as a 3D model, is test printed and adjusted, and is printed in PLA. Product images are design renders; photos of the finished pieces in their launch colors are coming soon.</p>
+  <div class="product-grid">
+    <article class="product">
+      <a class="product-img" href="/products/sneaker-phone-stand/"><img src="/assets/img/sneaker-phone-pen.jpg" alt="Sneaker Phone Stand and Pen Holder render with a phone and pens" width="805" height="1054" loading="lazy"></a>
+      <div class="product-body">
+        <span class="badge">Coming soon</span>
+        <h3>Sneaker Phone Stand &amp; Pen Holder</h3>
+        <p>A chunky running-sneaker desk piece. Your phone rests in a slot in the toe bumper, leaning back so the screen stays easy to see, while pens, pencils or styluses stand in the deep ankle opening behind it.</p>
+        <table class="specs">
+          <tr><th>Size</th><td>6.83 × 3.49 × 3.37 in (173.6 × 88.8 × 85.5 mm)</td></tr>
+          <tr><th>Phone slot</th><td>15.5 mm wide, tilted 22° back, low center lip</td></tr>
+          <tr><th>Pen holder</th><td>About 54–69 mm deep, flat bottom</td></tr>
+          <tr><th>Material</th><td>PLA, single color or two-tone sole and upper</td></tr>
+        </table>
+        <a class="more" href="/products/sneaker-phone-stand/">Details and more views →</a>
+      </div>
+    </article>
+    <article class="product">
+      <a class="product-img" href="/products/ankle-boot-phone-stand/"><img src="/assets/img/boot-phone-pen.jpg" alt="Ankle Boot Phone Stand render with a phone and pens" width="1200" height="900" loading="lazy"></a>
+      <div class="product-body">
+        <span class="badge">Coming soon</span>
+        <h3>Ankle Boot Phone Stand &amp; Pen Holder</h3>
+        <p>A block-heel ankle boot for your desk or vanity. The phone rests in a cradle on the front of the boot, leaning back against the shaft, and the open top of the shaft is a deep holder for pens, pencils and styluses.</p>
+        <table class="specs">
+          <tr><th>Size</th><td>7.17 × 2.96 × 5.94 in (182.1 × 75.1 × 150.9 mm)</td></tr>
+          <tr><th>Phone cradle</th><td>13.2 mm wide, 17.5° lean</td></tr>
+          <tr><th>Shaft holder</th><td>About 105 mm deep, flat bottom</td></tr>
+          <tr><th>Material</th><td>PLA, single color or two-tone heel and upper</td></tr>
+        </table>
+        <a class="more" href="/products/ankle-boot-phone-stand/">Details and more views →</a>
+      </div>
+    </article>
+  </div>
+  <p class="render-note">Phones and pens shown in the renders are for illustration only and are not included. More original designs are on the way.</p>
+</section>
+
+<section class="section-alt" id="timelapse">
+  <div class="section inner">
+    <h2>Watch a print <span>come to life</span></h2>
+    <div class="timelapse-wrap" style="margin-top: 24px;">
+      <video controls muted loop playsinline preload="metadata" poster="/assets/img/timelapse-poster.jpg" width="768" height="720" aria-label="Timelapse of parts being 3D printed on our printer">
+        <source src="/assets/video/layered-up-first-timelapse.mp4" type="video/mp4">
+        Your browser does not support embedded video.
+      </video>
+      <div>
+        <p class="section-intro">Our first print timelapse, recorded on our desktop 3D printer. The printer lays down melted filament one thin layer at a time until each part is finished, and the timelapse squeezes a few hours of printing into a few seconds.</p>
+        <div class="slot">
+          <strong>More timelapses coming soon</strong>
+          <span>New timelapses of the sneaker and ankle boot stands will be added here.</span>
         </div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <!-- Shop channels section — all platforms with status -->
-    <div class="section">
-        <h2>Shop <span>Everywhere</span></h2>
-        <div class="shop-channels">
-            <a href="https://t.me/LayeredUp" target="_blank" class="shop-card">
-                <div class="shop-icon">📱</div>
-                <div class="shop-info">
-                    <h3>Telegram — @LayeredUp</h3>
-                    <p>Deal alerts, new drops, print announcements</p>
-                    <span class="badge badge-live">✓ Live</span>
-                </div>
-            </a>
-            <a href="https://www.amazon.com/shop/influencer-a09211e7?tag=liferestock-20" target="_blank" class="shop-card">
-                <div class="shop-icon">🛒</div>
-                <div class="shop-info">
-                    <h3>Amazon Storefront</h3>
-                    <p>Curated printing supplies, tools & maker gear</p>
-                    <span class="badge badge-live">✓ Live</span>
-                </div>
-            </a>
-            <!-- Coming soon — replace href="#" and remove .disabled when accounts are set up -->
-            <a href="https://www.tiktok.com/@layeredupshop" target="_blank" class="shop-card">
-                <div class="shop-icon">🎬</div>
-                <div class="shop-info">
-                    <h3>TikTok Shop</h3>
-                    <p>Buy direct from our videos — tap to shop</p>
-                    <span class="badge badge-live">✓ Live</span>
-                </div>
-            </a>
-            <div class="shop-card disabled" data-url="YOUTUBE_CHANNEL_URL">
-                <div class="shop-icon">📺</div>
-                <div class="shop-info">
-                    <h3>YouTube Shorts</h3>
-                    <p>Timelapse content + affiliate links in description</p>
-                    <span class="badge badge-soon">Coming Soon</span>
-                </div>
-            </div>
-            <a href="https://www.etsy.com/shop/LayeredUpShop" target="_blank" class="shop-card">
-                <div class="shop-icon">🛍️</div>
-                <div class="shop-info">
-                    <h3>Etsy Shop</h3>
-                    <p>3D printed goods & STL files — prints and digital downloads</p>
-                    <span class="badge badge-live">Live</span>
-                </div>
-            </a>
-            <div class="shop-card disabled" data-url="PINTEREST_PROFILE_URL">
-                <div class="shop-icon">📌</div>
-                <div class="shop-info">
-                    <h3>Pinterest</h3>
-                    <p>Product pins, inspiration boards, print ideas</p>
-                    <span class="badge badge-soon">Coming Soon</span>
-                </div>
-            </div>
-        </div>
+<section class="section" id="how">
+  <h2>How a Layered Up piece <span>is made</span></h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Design</h3><p>Each piece is modeled in 3D in-house, with the phone slot and pen holder sized and angled on the model.</p></div>
+    <div class="step"><div class="num">2</div><h3>Test print</h3><p>We print prototypes, check the fit and details, and adjust the design before it is offered for sale.</p></div>
+    <div class="step"><div class="num">3</div><h3>Print to order</h3><p>Pieces are printed in PLA, one layer at a time. Fine layer lines are part of the look of a 3D print.</p></div>
+    <div class="step"><div class="num">4</div><h3>Pack and ship</h3><p>Finished pieces are packed and shipped through the shop where you ordered them.</p></div>
+  </div>
+</section>
+
+<section class="section" id="guides" style="padding-top: 0;">
+  <h2>3D printing <span>guides</span></h2>
+  <p class="section-intro">Practical guides on filament, printer setup and storage, plus ideas for things to print.</p>
+  <div class="guide-list">
+    <a href="/blog/tpu-vs-pla-vs-petg.html">TPU vs PLA vs PETG<span>Which filament type fits your project</span></a>
+    <a href="/blog/filament-storage-guide.html">Filament Storage Guide<span>Keep filament dry and printing cleanly</span></a>
+    <a href="/blog/3d-printing-setup-guide.html">3D Printing Setup Guide<span>From unboxing to a first successful print</span></a>
+    <a href="/blog/">All guides<span>See every 3D printing guide →</span></a>
+  </div>
+</section>
+
+<section class="section-alt" id="contact">
+  <div class="section inner">
+    <h2>Where to find <span>Layered Up</span></h2>
+    <div class="cards-3" style="margin-top: 24px;">
+      <div class="card">
+        <span class="badge badge-live">Live</span>
+        <h3>Etsy shop</h3>
+        <p>Browse the Layered Up shop on Etsy.</p>
+        <p><a href="https://www.etsy.com/shop/LayeredUpShop" rel="noopener" target="_blank">etsy.com/shop/LayeredUpShop →</a></p>
+      </div>
+      <div class="card">
+        <span class="badge badge-live">Live</span>
+        <h3>TikTok</h3>
+        <p>Follow Layered Up for prints and timelapses.</p>
+        <p><a href="https://www.tiktok.com/@layeredupshop" rel="noopener" target="_blank">@layeredupshop →</a></p>
+      </div>
+      <div class="card">
+        <span class="badge badge-live">Live</span>
+        <h3>Particulate LLC</h3>
+        <p>Layered Up is a DBA of Particulate LLC. Read more about the brand on the company site.</p>
+        <p><a href="https://particulatellc.com/layered-up/" rel="noopener">particulatellc.com/layered-up →</a></p>
+      </div>
     </div>
-
-    <div class="cta section">
-        <h2>Get <span>Started</span></h2>
-        <p style="color: #999; max-width: 500px; margin: 0 auto;">Join our Telegram for instant deal alerts, or browse our curated Amazon storefront for maker supplies.</p>
-        <div class="cta-buttons">
-            <a href="https://t.me/LayeredUp" target="_blank" class="cta-btn cta-primary">📱 Join Telegram</a>
-            <a href="https://www.amazon.com/shop/influencer-a09211e7?tag=liferestock-20" target="_blank" class="cta-btn cta-amazon">🛒 Amazon Storefront</a>
-        </div>
+    <div class="card" style="margin-top: 20px;">
+      <h3>Contact us</h3>
+      <p>Questions about a design, a custom piece, or an order? Email <a href="mailto:hello@particulatellc.com">hello@particulatellc.com</a>.</p>
     </div>
-
-    <!-- Reviews & Guides Section -->
-    <div class="section">
-        <h2>Reviews & <span>Guides</span></h2>
-        <div class="shop-channels" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
-            <a href="blog/best-pla-filament.html" class="shop-card">
-                <div class="shop-icon">🧵</div>
-                <div class="shop-info">
-                    <h3>Best PLA Filament 2026</h3>
-                    <p>Top PLA filaments ranked by quality, consistency & value</p>
-                </div>
-            </a>
-            <a href="blog/tpu-vs-pla-vs-petg.html" class="shop-card">
-                <div class="shop-icon">⚖️</div>
-                <div class="shop-info">
-                    <h3>TPU vs PLA vs PETG</h3>
-                    <p>Which filament type is right for your project?</p>
-                </div>
-            </a>
-            <a href="blog/best-budget-3d-printers.html" class="shop-card">
-                <div class="shop-icon">🖨️</div>
-                <div class="shop-info">
-                    <h3>Best Budget 3D Printers</h3>
-                    <p>Great printers that won't break the bank</p>
-                </div>
-            </a>
-            <a href="blog/3d-printing-setup-guide.html" class="shop-card">
-                <div class="shop-icon">🔧</div>
-                <div class="shop-info">
-                    <h3>3D Printing Setup Guide</h3>
-                    <p>From unboxing to your first successful print</p>
-                </div>
-            </a>
-            <a href="blog/filament-storage-guide.html" class="shop-card">
-                <div class="shop-icon">📦</div>
-                <div class="shop-info">
-                    <h3>Filament Storage Guide</h3>
-                    <p>Keep your filament dry and printing perfectly</p>
-                </div>
-            </a>
-            <a href="blog/rainbow-silk-pla-review.html" class="shop-card">
-                <div class="shop-icon">🌈</div>
-                <div class="shop-info">
-                    <h3>Rainbow Silk PLA Review</h3>
-                    <p>Is the color-changing hype real?</p>
-                </div>
-            </a>
-            <a href="blog/3d-printer-accessories.html" class="shop-card">
-                <div class="shop-icon">🛠️</div>
-                <div class="shop-info">
-                    <h3>Must-Have Accessories</h3>
-                    <p>Essential tools & upgrades for your printer</p>
-                </div>
-            </a>
-            <a href="blog/best-fidget-toys.html" class="shop-card">
-                <div class="shop-icon">🎯</div>
-                <div class="shop-info">
-                    <h3>Best Fidget Toys to Print</h3>
-                    <p>Print-in-place articulated toys & spinners</p>
-                </div>
-            </a>
-            <a href="blog/desk-organizer-prints.html" class="shop-card">
-                <div class="shop-icon">🗂️</div>
-                <div class="shop-info">
-                    <h3>3D Printed Desk Organizers</h3>
-                    <p>Custom organizers for your home office</p>
-                </div>
-            </a>
-            <a href="blog/gift-ideas-3d-printing.html" class="shop-card">
-                <div class="shop-icon">🎁</div>
-                <div class="shop-info">
-                    <h3>3D Printed Gift Ideas</h3>
-                    <p>Unique handmade gifts for every occasion</p>
-                </div>
-            </a>
-        </div>
-        <div style="text-align: center; margin-top: 30px;">
-            <a href="blog/index.html" class="cta-btn cta-secondary" style="font-size: 0.95em; padding: 10px 28px;">📚 View All Articles</a>
-        </div>
-    </div>
-
-    <div class="footer">
-        <p>© 2026 Layered Up. All rights reserved.</p>
-
-        <div class="footer-social">
-            <a href="https://t.me/LayeredUp" target="_blank">📱 Telegram</a>
-            <a href="https://www.amazon.com/shop/influencer-a09211e7?tag=liferestock-20" target="_blank">🛒 Amazon</a>
-            <a href="https://www.tiktok.com/@layeredupshop" target="_blank">🎬 TikTok</a>
-        </div>
-
-        <div class="footer-links">
-            <a href="terms.html">Terms of Service</a>
-            <a href="privacy.html">Privacy Policy</a>
-        </div>
-
-        <div class="disclosure">
-            As an Amazon Associate, Layered Up earns from qualifying purchases.
-            We participate in affiliate programs and may earn commissions on recommended products at no additional cost to you.
-        </div>
-    </div>
-
-    <!--
-    ════════════════════════════════════════════════════════════
-    PLUG & PLAY — When new platform accounts go live:
-
-    1. TikTok Shop:
-       - Replace data-url="TIKTOK_SHOP_URL" with your shop URL
-       - Change .disabled → .shop-card (add <a href="...">)
-       - Change .coming-soon badge → .badge-live
-       - Uncomment footer link
-
-    2. YouTube:
-       - Replace data-url="YOUTUBE_CHANNEL_URL" with channel URL
-       - Same swap as above
-       - Uncomment footer link
-
-    3. Etsy:
-       - Replace data-url="ETSY_SHOP_URL" with shop URL
-       - Same swap
-       - Uncomment footer link
-
-    4. Pinterest:
-       - Replace data-url="PINTEREST_PROFILE_URL" with profile URL
-       - Same swap
-       - Uncomment footer link
-
-    Each platform just needs: URL, remove .disabled/.coming-soon, uncomment footer
-    ════════════════════════════════════════════════════════════
-    -->
-</body>
-</html>
+  </div>
+</section>

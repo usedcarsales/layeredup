@@ -1,0 +1,16 @@
+# Jekyll configuration for layeredup.net (GitHub Pages, legacy build from main).
+title: Layered Up
+url: "https://layeredup.net"
+description: "Layered Up designs and 3D prints original desk accessories in New Jersey."
+
+# Amazon Associates link tagging and disclosure are controlled by _data/amazon.yml.
+
+plugins: []
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - tools/
+  - vendor/
+  - node_modules/

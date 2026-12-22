@@ -1,0 +1,11 @@
+<header class="nav">
+  <a href="/" class="nav-brand"><img src="/assets/img/logo-256.png" alt="" width="36" height="36"> <span>Layered</span> Up</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+    <a href="/#products">Products</a>
+    <a href="/#timelapse">Timelapse</a>
+    <a href="/blog/"{% if page.url contains "/blog/" %} aria-current="page"{% endif %}>Guides</a>
+    <a href="/#contact">Contact</a>
+    <a href="https://www.etsy.com/shop/LayeredUpShop" class="nav-cta" rel="noopener" target="_blank">Etsy Shop</a>
+  </nav>
+</header>
