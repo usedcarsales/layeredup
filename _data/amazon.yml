@@ -1,0 +1,17 @@
+# Central Amazon Associates settings for layeredup.net (same pattern as particulatellc.com).
+# Every Amazon link on the site goes through _includes/amazon_url.html, which reads this file.
+#
+# HOLD: keep enabled false and the tracking ID blank until James reapplies to Amazon Associates
+# under Particulate LLC, receives the new Layered Up tracking ID, and approves turning tags on.
+# While enabled is false, every Amazon link is a clean, untagged URL and the Associates
+# disclosure stays hidden.
+#
+# To turn tagging on later:
+#   1. Put the Layered Up tracking ID in tracking_ids.layered_up (for example layeredup-20).
+#   2. Set enabled: true.
+# Then every Amazon link site-wide carries the tracking ID and the disclosure appears.
+enabled: false
+
+tracking_ids:
+  layered_up: ""
+  default: ""

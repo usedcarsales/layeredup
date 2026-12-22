@@ -1,65 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TPU vs PLA vs PETG: Which Filament Should You Use? — Layered Up</title>
-    <meta name="description" content="Confused about filament types? We break down TPU, PLA, and PETG — when to use each, print settings, pros and cons, and our top picks for every material.">
-    <link rel="icon" href="../icon.png" type="image/png">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #e0e0e0; min-height: 100vh; line-height: 1.7; }
-        a { color: #00E5FF; text-decoration: none; }
-        a:hover { text-decoration: underline; color: #fff; }
-        .nav { background: #111; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .nav-brand { font-size: 1.3em; font-weight: 700; color: #fff; text-decoration: none; }
-        .nav-brand span { color: #00E5FF; }
-        .nav-links { display: flex; gap: 20px; }
-        .nav-links a { color: #aaa; font-size: 0.95em; }
-        .nav-links a:hover { color: #00E5FF; text-decoration: none; }
-        .article-header { text-align: center; padding: 60px 20px 40px; background: linear-gradient(135deg, #111 0%, #1a1a2e 50%, #16213e 100%); }
-        .article-header h1 { font-size: 2.4em; margin-bottom: 15px; color: #fff; max-width: 800px; margin-left: auto; margin-right: auto; }
-        .article-meta { color: #888; font-size: 0.9em; }
-        .article-body { max-width: 780px; margin: 0 auto; padding: 40px 20px 60px; }
-        .article-body h2 { font-size: 1.6em; color: #00E5FF; margin: 40px 0 15px; }
-        .article-body h3 { font-size: 1.25em; color: #fff; margin: 30px 0 10px; }
-        .article-body p { margin-bottom: 18px; color: #ccc; }
-        .article-body ul, .article-body ol { margin: 0 0 18px 25px; color: #ccc; }
-        .article-body li { margin-bottom: 8px; }
-        .product-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 25px; margin: 25px 0; }
-        .product-card h3 { margin-top: 0; color: #00E5FF; }
-        .product-card .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0; }
-        .product-card .pros h4 { color: #4CAF50; margin-bottom: 8px; }
-        .product-card .cons h4 { color: #FF5252; margin-bottom: 8px; }
-        .product-card .pros li, .product-card .cons li { font-size: 0.9em; }
-        .buy-link { display: inline-block; background: #FF9900; color: #000; padding: 10px 22px; border-radius: 25px; font-weight: 600; text-decoration: none; margin-top: 10px; transition: background 0.2s; }
-        .buy-link:hover { background: #FFB84D; text-decoration: none; color: #000; }
-        .related-posts { background: rgba(255,255,255,0.03); border-top: 1px solid rgba(255,255,255,0.1); padding: 40px 20px; }
-        .related-posts h2 { text-align: center; color: #fff; margin-bottom: 25px; }
-        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 780px; margin: 0 auto; }
-        .related-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 20px; }
-        .related-card h3 { font-size: 1em; margin-bottom: 8px; }
-        .related-card p { font-size: 0.85em; color: #999; }
-        .footer { text-align: center; padding: 40px 20px; border-top: 1px solid rgba(255,255,255,0.1); color: #666; font-size: 0.9em; }
-        .footer-links { margin: 15px 0; }
-        .footer-links a { color: #00E5FF; margin: 0 12px; }
-        .disclosure { max-width: 700px; margin: 20px auto 0; padding: 15px; background: rgba(255,255,255,0.03); border-radius: 8px; font-size: 0.8em; color: #666; }
-        @media (max-width: 600px) { .article-header h1 { font-size: 1.7em; } .product-card .pros-cons { grid-template-columns: 1fr; } }
-    </style>
-</head>
-<body>
-    <nav class="nav">
-        <a href="../index.html" class="nav-brand">🖨️ <span>Layered</span> Up</a>
-        <div class="nav-links">
-            <a href="../index.html">Home</a>
-            <a href="index.html">Blog</a>
-            <a href="https://www.amazon.com/shop/influencer-a09211e7?tag=liferestock-20" target="_blank">Amazon Store</a>
-        </div>
-    </nav>
-
-    <div class="article-header">
+---
+layout: default
+title: "TPU vs PLA vs PETG: Which Filament Should You Use? — Layered Up"
+description: "Confused about filament types? We break down TPU, PLA, and PETG — when to use each, print settings, pros and cons, and our top picks for every material."
+permalink: /blog/tpu-vs-pla-vs-petg.html
+---
+<div class="article-header">
         <h1>TPU vs PLA vs PETG: Which Filament Should You Use?</h1>
-        <p class="article-meta">Updated March 2026 · 11 min read · By Layered Up</p>
+        <p class="article-meta">Updated December 2026 · 11 min read · By Layered Up</p>
     </div>
 
     <div class="article-body">
@@ -82,7 +29,7 @@
         <ul>
             <li>Decorative items — vases, figurines, art pieces</li>
             <li>Prototyping — test fit before committing to a stronger material</li>
-            <li>Desk accessories — organizers, stands, holders (see our <a href="desk-organizer-prints.html">desk organizer guide</a>)</li>
+            <li>Desk accessories — organizers, stands, holders (see our <a href="/blog/desk-organizer-prints.html">desk organizer guide</a>)</li>
             <li>Gifts and toys — fidget toys, ornaments, display items</li>
             <li>Low-stress functional parts — covers, enclosures, labels</li>
         </ul>
@@ -106,7 +53,7 @@
 
         <div class="product-card">
             <h3>🏆 Our Top PLA Pick: Hatchbox PLA</h3>
-            <p>Hatchbox has been the go-to recommendation for years because it just works. Consistent diameter, reliable adhesion, forgiving settings, and a price that won't make you wince. It's the filament we hand to anyone who asks "what should I start with?" For a deep dive on all PLA options, check our <a href="best-pla-filament.html">best PLA filament guide</a>.</p>
+            <p>Hatchbox has been the go-to recommendation for years because it just works. Consistent diameter, reliable adhesion, forgiving settings, and a price that won't make you wince. It's the filament we hand to anyone who asks "what should I start with?" For a deep dive on all PLA options, check our <a href="/blog/best-pla-filament.html">best PLA filament guide</a>.</p>
             <div class="pros-cons">
                 <div class="pros">
                     <h4>✅ Pros</h4>
@@ -125,7 +72,7 @@
                     </ul>
                 </div>
             </div>
-            <a href="https://www.amazon.com/dp/B00J0ECR5I?tag=liferestock-20" target="_blank" class="buy-link">🛒 Check Price on Amazon</a>
+            {% capture amz_href %}{% include amazon_url.html url="https://www.amazon.com/dp/B00J0ECR5I" %}{% endcapture %}<a href="{{ amz_href | strip }}" target="_blank" rel="noopener nofollow" class="buy-link">View on Amazon</a>
         </div>
 
         <h2>PETG — The Tough Middle Ground</h2>
@@ -178,7 +125,7 @@
                     </ul>
                 </div>
             </div>
-            <a href="https://www.amazon.com/dp/B07YCWKG1H?tag=liferestock-20" target="_blank" class="buy-link">🛒 Check Price on Amazon</a>
+            {% capture amz_href %}{% include amazon_url.html url="https://www.amazon.com/s?k=petg+filament+1.75mm" %}{% endcapture %}<a href="{{ amz_href | strip }}" target="_blank" rel="noopener nofollow" class="buy-link">View on Amazon</a>
         </div>
 
         <h2>TPU — The Flexible Specialist</h2>
@@ -235,7 +182,7 @@
                     </ul>
                 </div>
             </div>
-            <a href="https://www.amazon.com/dp/B07T8FLHKK?tag=liferestock-20" target="_blank" class="buy-link">🛒 Check Price on Amazon</a>
+            {% capture amz_href %}{% include amazon_url.html url="https://www.amazon.com/s?k=tpu+filament+1.75mm" %}{% endcapture %}<a href="{{ amz_href | strip }}" target="_blank" rel="noopener nofollow" class="buy-link">View on Amazon</a>
         </div>
 
         <h2>Head-to-Head Comparison</h2>
@@ -280,7 +227,7 @@
         <div class="product-card">
             <h3>💪 eSUN PLA+ — The Best of Both Worlds</h3>
             <p>eSUN's PLA+ is our go-to for functional parts where standard PLA is too brittle and PETG is overkill. It prints at PLA temperatures, adheres like PLA, but survives impacts that would shatter regular PLA. We use it for cable clips, phone mounts, and tool holders — parts that see daily stress.</p>
-            <a href="https://www.amazon.com/dp/B01EKEMFQS?tag=liferestock-20" target="_blank" class="buy-link">🛒 Check Price on Amazon</a>
+            {% capture amz_href %}{% include amazon_url.html url="https://www.amazon.com/dp/B01EKEMFQS" %}{% endcapture %}<a href="{{ amz_href | strip }}" target="_blank" rel="noopener nofollow" class="buy-link">View on Amazon</a>
         </div>
 
         <h2>Keeping All Three Filaments in Top Condition</h2>
@@ -289,7 +236,7 @@
         <div class="product-card">
             <h3>📦 SUNLU Filament Dry Box</h3>
             <p>We keep one of these running for every active spool. Load the filament, set the drying temperature (different for each material), and print directly from the box. It's the single best accessory investment you can make — especially when switching between PLA, PETG, and TPU.</p>
-            <a href="https://www.amazon.com/dp/B08C9LZKFT?tag=liferestock-20" target="_blank" class="buy-link">🛒 Check Price on Amazon</a>
+            {% capture amz_href %}{% include amazon_url.html url="https://www.amazon.com/s?k=filament+dry+box" %}{% endcapture %}<a href="{{ amz_href | strip }}" target="_blank" rel="noopener nofollow" class="buy-link">View on Amazon</a>
         </div>
 
         <h2>So Which Should You Use?</h2>
@@ -302,39 +249,26 @@
         </ol>
         <p>Most makers end up keeping all three on hand. PLA for 80% of prints, PETG for outdoor and mechanical parts, and TPU for the occasional flexible project. That's exactly what we do in our shop, and it covers virtually every use case that comes up.</p>
 
-        <p>For more on choosing the right PLA specifically, check our <a href="best-pla-filament.html">best PLA filament guide</a>. And make sure you're storing everything properly — our <a href="filament-storage-guide.html">filament storage guide</a> will save you from moisture-ruined spools.</p>
+        <p>For more on choosing the right PLA specifically, check our <a href="/blog/best-pla-filament.html">best PLA filament guide</a>. And make sure you're storing everything properly — our <a href="/blog/filament-storage-guide.html">filament storage guide</a> will save you from moisture-ruined spools.</p>
         <p>Happy printing! 🖨️</p>
     </div>
 
     <div class="related-posts">
         <h2>Related Articles</h2>
         <div class="related-grid">
-            <a href="best-pla-filament.html" class="related-card" style="text-decoration: none; color: inherit;">
+            <a href="/blog/best-pla-filament.html" class="related-card" style="text-decoration: none; color: inherit;">
                 <h3 style="color: #00E5FF;">Best PLA Filament 2026</h3>
                 <p>Our top picks for PLA filament — tested and ranked.</p>
             </a>
-            <a href="filament-storage-guide.html" class="related-card" style="text-decoration: none; color: inherit;">
+            <a href="/blog/filament-storage-guide.html" class="related-card" style="text-decoration: none; color: inherit;">
                 <h3 style="color: #00E5FF;">Filament Storage Guide</h3>
                 <p>Keep every filament type dry and printing perfectly.</p>
             </a>
-            <a href="3d-printing-setup-guide.html" class="related-card" style="text-decoration: none; color: inherit;">
+            <a href="/blog/3d-printing-setup-guide.html" class="related-card" style="text-decoration: none; color: inherit;">
                 <h3 style="color: #00E5FF;">3D Printing Setup Guide</h3>
                 <p>Everything you need to get started with your first printer.</p>
             </a>
         </div>
     </div>
 
-    <div class="footer">
-        <p>© 2026 Layered Up. All rights reserved.</p>
-        <div class="footer-links">
-            <a href="../index.html">Home</a>
-            <a href="index.html">Blog</a>
-            <a href="../terms.html">Terms</a>
-            <a href="../privacy.html">Privacy</a>
-        </div>
-        <div class="disclosure">
-            <strong>Disclosure:</strong> As an Amazon Associate, Layered Up earns from qualifying purchases. Links on this page may be affiliate links — we earn a small commission at no extra cost to you.
-        </div>
-    </div>
-</body>
-</html>
+    <div class="article-disclosure">{% include amazon_disclosure.html %}</div>
